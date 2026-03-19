@@ -7,6 +7,7 @@ import MusicApi from "./components/MusicApi";
 import SeriesApi from "./components/SeriesApi";
 import PhotosApi from "./components/PhotosApi";
 import { UserInteractionProvider } from "./context/UserInteractionContext";
+import Footer from "./components/Footer";
 
 function App() {
   const [currentPage, setCurrentPage] = useState("movies");
@@ -41,6 +42,7 @@ function App() {
         <div className="app-container">
           <Navbar onNavigate={setCurrentPage} />
           <div className="home-page">{renderPage()}</div>
+        {/* <Footer/> */}
         </div>
       </UserInteractionProvider>
     </>

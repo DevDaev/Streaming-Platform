@@ -1,106 +1,231 @@
-/* Design system – streaming platform */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+/* ============================================================
+   GLOBAL DESIGN TOKENS — Warm Cinematic Theme
+   Import this in your index.css or App.css
+   ============================================================ */
 
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+
+/* ── CSS Custom Properties ── */
 :root {
-  /* Colors */
-  --color-bg: #0d1117;
-  --color-bg-elevated: #161b22;
-  --color-surface: #21262d;
-  --color-surface-hover: #30363d;
-  --color-primary: #00d4ff;
-  --color-primary-dim: rgba(0, 212, 255, 0.15);
-  --color-accent: #a78bfa;
-  --color-accent-dim: rgba(167, 139, 250, 0.2);
-  --color-text: #e6edf3;
-  --color-text-muted: #8b949e;
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-success: #3fb950;
-  --color-warning: #d29922;
-  --color-error: #f85149;
+  /* Core Colors */
+  --color-bg:            #0e0500;
+  --color-bg-elevated:   #1a0a02;
+  --color-surface:       #231205;
+  --color-surface-hover: #2a1608;
 
-  /* Light / content area (where cards live) */
-  --content-bg: #0d1117;
-  --content-bg-gradient: linear-gradient(160deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
-  --card-bg: #161b22;
-  --card-bg-hover: #21262d;
+  /* Warm Accent Palette */
+  --color-primary:       #ff8c42;
+  --color-primary-dim:   rgba(255, 140, 40, 0.1);
+  --color-accent:        #e05a1a;
+  --color-accent-soft:   rgba(224, 90, 26, 0.15);
+  --color-warm-gold:     #ffb347;
+  --color-warm-glow:     rgba(255, 120, 30, 0.08);
+
+  /* Text */
+  --color-text:          #fff0e0;
+  --color-text-muted:    rgba(255, 200, 140, 0.5);
+  --color-text-faint:    rgba(255, 180, 100, 0.3);
+
+  /* Borders */
+  --color-border:        rgba(255, 140, 40, 0.12);
+  --color-border-hover:  rgba(255, 140, 40, 0.25);
+
+  /* Status */
+  --color-warning:       #ffb347;
+  --color-error:         #ff6b6b;
+  --color-success:       #4caf50;
 
   /* Spacing */
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
-  --space-2xl: 2.5rem;
-  --space-3xl: 3rem;
+  --space-xs:   0.25rem;
+  --space-sm:   0.5rem;
+  --space-md:   0.75rem;
+  --space-lg:   1rem;
+  --space-xl:   1.5rem;
+  --space-2xl:  2rem;
+  --space-3xl:  2.5rem;
 
-  /* Radii */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
-  --radius-2xl: 24px;
+  /* Border Radius */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   18px;
+  --radius-2xl:  24px;
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.4);
-  --shadow-glow: 0 0 24px rgba(0, 212, 255, 0.15);
+  --shadow-sm:  0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md:  0 6px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg:  0 16px 48px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 24px rgba(255, 140, 40, 0.15);
 
   /* Transitions */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-fast: 180ms var(--ease-out);
-  --transition-normal: 260ms var(--ease-out);
-  --transition-slow: 380ms var(--ease-out);
+  --transition-fast:   150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow:   400ms ease;
+  --ease-out:          cubic-bezier(0.22, 1, 0.36, 1);
 
-  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Layout */
+  --sidebar-width: 230px;
 }
 
-*,
-*::before,
-*::after {
+/* ── Global Reset & Base ── */
+*, *::before, *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
 }
 
-html,
-body,
-#root {
-  height: 100%;
-  margin: 0;
-}
-
 body {
-  min-height: 100vh;
-  width: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-a {
-  color: var(--color-primary);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-a:hover {
-  color: var(--color-accent);
-}
-
-h1, h2, h3, h4 {
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg);
   color: var(--color-text);
-  font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Background film grain effect on body */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.35;
+}
+
+/* ── App Layout (Sidebar + Content) ── */
+#root,
+.app-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Main content pushes right of sidebar */
+.main-content {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(
+    180deg,
+    #0e0500 0%,
+    #0a0300 100%
+  );
+}
+
+.page-area {
+  flex: 1;        /* ← this pushes the footer down */
+}
+
+/* Ambient background gradient on main */
+.main-content::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  height: 100vh;
+  background:
+    radial-gradient(ellipse 50% 40% at 80% 10%, rgba(180, 70, 15, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 20% 80%, rgba(255, 120, 30, 0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page-area {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  padding-bottom: 1rem;
+}
+
+/* ── Typography ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+code, pre, .mono {
+  font-family: 'DM Mono', 'Fira Code', monospace;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 140, 40, 0.03);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 140, 40, 0.18);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 140, 40, 0.32);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 140, 40, 0.18) transparent;
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(255, 140, 40, 0.25);
+  color: #fff0e0;
+}
+
+/* ── Focus Ring ── */
+:focus-visible {
+  outline: 2px solid rgba(255, 140, 40, 0.5);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Utility Classes ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Mobile Layout Adjustment ── */
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 0px;
+  }
+
+  .main-content {
+    margin-left: 0;
+    margin-bottom: 64px; /* space for bottom nav */
+  }
+
+  .main-content::before {
+    left: 0;
+  }
 }

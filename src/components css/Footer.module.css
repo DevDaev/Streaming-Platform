@@ -1,28 +1,75 @@
+/* ============================================================
+   FOOTER — Warm Cinematic
+   ============================================================ */
+
 * {
   box-sizing: border-box;
   margin: 0;
 }
 
 footer {
-  background: linear-gradient(180deg, #0d1117 0%, #161b22 100%);
-  border-top: 1px solid var(--color-border, rgba(255, 255, 255, 0.06));
+  background: linear-gradient(180deg,
+    rgba(20, 10, 3, 0.0) 0%,
+    rgba(18, 9, 2, 0.98) 100%
+  );
+  border-top: 1px solid rgba(255, 140, 40, 0.1);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 1.5rem;
-  color: var(--color-text-muted, #8b949e);
-  font-size: 0.875rem;
+  gap: 0.5rem;
+  padding: 1.1rem 1.5rem;
+  color: rgba(255, 200, 140, 0.42);
+  font-size: 0.82rem;
   font-weight: 500;
   position: relative;
   z-index: 10;
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 -6px 28px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.01em;
+}
+
+/* Warm top glow line */
+footer::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 140, 40, 0.35) 40%,
+    rgba(220, 90, 20, 0.35) 60%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
 footer a {
-  color: var(--color-primary, #00d4ff);
-  transition: color 0.2s ease;
+  color: rgba(255, 179, 71, 0.7);
+  text-decoration: none;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+  font-weight: 600;
 }
 
 footer a:hover {
-  color: var(--color-accent, #a78bfa);
+  color: #ffb347;
+  text-shadow: 0 0 12px rgba(255, 140, 40, 0.4);
+}
+
+/* Dot separator */
+footer span.separator {
+  color: rgba(255, 140, 40, 0.2);
+  margin: 0 0.5rem;
+  font-size: 0.7rem;
+}
+
+@media (max-width: 480px) {
+  footer {
+    font-size: 0.75rem;
+    padding: 1rem;
+    text-align: center;
+  }
 }
